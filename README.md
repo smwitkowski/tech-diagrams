@@ -91,6 +91,28 @@ read: path/to/tech-diagrams/SKILL.md
 
 Any tool that reads `SKILL.md` or `AGENTS.md` at the repo root will pick up the skill automatically. Clone the repo and point your tool at it.
 
+## Examples
+
+All examples generated with `gemini-3.1-flash-image-preview`. Each prompt is in the corresponding `.prompt.txt` file in `examples/`.
+
+### Network & Security — GCP Enterprise Landing Zone
+
+Hub-and-spoke VPC architecture with Cloud Armor, IAP, VPN, and workload VPCs across three trust zones.
+
+![Network & Security diagram](examples/network-security-gcp.png)
+
+### Comparison — Monolith to Microservices Migration
+
+Split-screen showing on-premises Java/Oracle monolith vs. GCP Cloud Run microservices with Cloud SQL and Pub/Sub.
+
+![Comparison diagram](examples/comparison-migration.png)
+
+### Layered Ecosystem — AI/ML Platform Stack
+
+Five-layer technology stack from infrastructure to applications, with Vertex AI, BigQuery, GKE, and cross-cutting security/observability sidebars.
+
+![Layered Ecosystem diagram](examples/layered-ecosystem-aiml.png)
+
 ## Usage
 
 Ask your AI coding assistant to create a diagram:
