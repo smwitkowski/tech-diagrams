@@ -38,7 +38,7 @@ Takes a natural language description of a system and produces a polished, public
 Clone into your skills directory:
 
 ```bash
-git clone https://github.com/stephenwitkowski/tech-diagrams.git ~/.claude/skills/tech-diagrams
+git clone https://github.com/smwitkowski/tech-diagrams.git ~/.claude/skills/tech-diagrams
 ```
 
 The skill auto-registers via `SKILL.md` and appears as `/tech-diagrams`.
@@ -48,7 +48,7 @@ The skill auto-registers via `SKILL.md` and appears as `/tech-diagrams`.
 Clone the repo into your project (or as a submodule), then the `.cursor/rules/tech-diagrams.mdc` adapter loads automatically when relevant.
 
 ```bash
-git clone https://github.com/stephenwitkowski/tech-diagrams.git .cursor/tech-diagrams
+git clone https://github.com/smwitkowski/tech-diagrams.git .cursor/tech-diagrams
 ```
 
 Or copy `.cursor/rules/tech-diagrams.mdc` into your project's `.cursor/rules/` directory and adjust paths.
