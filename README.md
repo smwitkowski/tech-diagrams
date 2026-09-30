@@ -27,9 +27,9 @@ Takes a natural language description of a system and produces a polished, public
 
 | Requirement | Details |
 |-------------|---------|
-| `GEMINI_API_KEY` | Get one at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
-| `python3` | For `scripts/build-request.py` (icon injection) |
-| `curl` | For `scripts/generate.sh` (Gemini API calls) |
+| **ADC / Vertex** (recommended) | `GOOGLE_GENAI_USE_VERTEXAI=1`, `GOOGLE_CLOUD_PROJECT` — no API key on GCP |
+| **or** `GEMINI_API_KEY` | Local dev via [AI Studio](https://aistudio.google.com/apikey) |
+| `python3` | `scripts/build-request.py`, `scripts/generate.py` |
 
 ## Installation
 
@@ -140,6 +140,14 @@ The `icons/` directory contains 536 verified brand icons across four providers:
 | Material Design | `icons/google/material/` | Universal fallbacks (database, API, user) |
 
 Icons are automatically matched and injected into Gemini requests by `scripts/build-request.py`, ensuring consistent brand logos across all generated diagrams.
+
+## Gemini Enterprise remote agent (internal)
+
+Hosting for the **Gemini Enterprise** A2A remote agent (Cloud Run, Terraform, CI) lives in the private **66degrees** repo — not in this public skill tree:
+
+**[github.com/66degrees/tech-diagrams-agent](https://github.com/66degrees/tech-diagrams-agent)** (66degrees engineers only).
+
+This public repository remains the **skill + icon library** consumed by that agent at a pinned git ref.
 
 ## License
 

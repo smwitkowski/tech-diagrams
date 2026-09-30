@@ -98,7 +98,7 @@ def build_icon_instruction(matched_icons):
     return "\n".join(lines)
 
 
-def build_request(prompt_text, matched_icons, aspect_ratio="16:9", base_image_path=None):
+def build_request(prompt_text, matched_icons, aspect_ratio="16:9", image_size=None, base_image_path=None):
     """Build the multi-part Gemini request with text + icon images."""
     parts = []
 
@@ -136,11 +136,15 @@ def build_request(prompt_text, matched_icons, aspect_ratio="16:9", base_image_pa
             }
         })
 
+    image_config = {"aspectRatio": aspect_ratio}
+    if image_size:
+        image_config["imageSize"] = image_size
+
     return {
-        "contents": [{"parts": parts}],
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {
             "responseModalities": ["TEXT", "IMAGE"],
-            "imageConfig": {"aspectRatio": aspect_ratio}
+            "imageConfig": image_config
         }
     }
 
@@ -152,6 +156,7 @@ def main():
     parser.add_argument("--icons", nargs="*", help="Explicit icon names to inject (default: auto-detect from prompt)")
     parser.add_argument("--provider", help="Filter icons to a cloud provider: gcp, azure, aws (prevents cross-provider contamination)")
     parser.add_argument("--aspect-ratio", default="16:9", help="Image aspect ratio (default: 16:9)")
+    parser.add_argument("--image-size", choices=("1K", "2K", "4K"), help="Optional image size; Flash Lite roughs use 1K")
     parser.add_argument("--base-image", help="Path to a base diagram PNG to use as layout reference (for multi-view sets)")
     args = parser.parse_args()
 
@@ -181,7 +186,7 @@ def main():
         print(f"Base image: {args.base_image}")
 
     # Build and write request
-    request = build_request(prompt_text, matched, args.aspect_ratio, args.base_image)
+    request = build_request(prompt_text, matched, args.aspect_ratio, args.image_size, args.base_image)
 
     with open(args.output_json, "w") as f:
         json.dump(request, f)

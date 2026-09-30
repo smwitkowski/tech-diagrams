@@ -6,7 +6,7 @@ Generate publication-quality technical diagrams using Gemini image generation.
 
 ## Setup
 
-- Requires `GEMINI_API_KEY` environment variable
+- Auth: Vertex ADC (`GOOGLE_GENAI_USE_VERTEXAI=1`, `GOOGLE_CLOUD_PROJECT`) or `GEMINI_API_KEY` for local dev
 - Requires `python3` and `curl`
 
 ## Usage
@@ -18,3 +18,7 @@ Read `SKILL.md` for the complete workflow including:
 - Prompt composition rules (ASCII layout, density limits, anti-patterns)
 - Generation via `scripts/generate.sh`
 - Multi-view diagram sets for complex flows
+
+## Gemini Enterprise
+
+GE remote agent hosting is **not** in this repo — see internal [66degrees/tech-diagrams-agent](https://github.com/66degrees/tech-diagrams-agent).
