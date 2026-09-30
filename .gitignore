@@ -10,3 +10,9 @@ __pycache__/
 
 # Generated diagrams in temp locations
 /tmp/
+
+# Local scratch artifacts
+/*.png
+*.log
+.playwright-mcp/
+review-runs/
