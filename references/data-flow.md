@@ -135,6 +135,74 @@ When multiple data sources feed into a single process:
 - Label each arrow with its specific data contribution
 - The process that receives them does the merging/assembly
 
+## Reconciliation / Exception Routing (subpattern)
+
+A specialization of multi-source aggregation for the case where the sources carry
+the **same fact** and the point of the diagram is to **check whether they agree and
+route each disagreement**. This is the classic accounts-payable **three-way match**
+(PO ↔ receipt ↔ invoice) and general **data reconciliation** (control-total /
+source-vs-target comparison) flow.
+
+> **Sources**: AP three-way match (PO ↔ goods-receipt ↔ invoice); IBM data
+> reconciliation (source-vs-target verification).
+
+**Shape of the pattern**:
+
+> N independent sources of the same fact **converge** → **align/normalize** to a
+> common key & grain → **compare** (an emphasized "pivot" process node) → **classify**
+> each discrepancy → **route** to an outcome/recommendation.
+
+### Front half — convergence (stays in data-flow grammar)
+- Follow this reference's **Multi-Source Aggregation** rules: 2–4 peer source entities
+  on the left, each arrow labeled with the noun it carries (the specific value each
+  source asserts).
+- All sources flow into one **Align/Normalize** process that states the join key/grain
+  — comparing before aligning is the reconciliation equivalent of the "apples to
+  oranges" error. Attach tolerance/materiality here as an **annotation callout** (what
+  variance counts as a discrepancy, e.g. "ignore < $X / < N units").
+- Alignment flows into ONE **Compare** node — the pivot. Make it an **emphasized process
+  node** (heavier border or its own tinted zone); it is the diagram's centre of gravity.
+
+### Back half — classification (hand off to `decision-tree.md`)
+This reference **forbids control flow as data flow** (see Anti-Patterns) — so the
+comparison result exits into decision territory. **Do not draw the classification rules
+here.** The compare node has two exits:
+- a short, visually **quiet** clean path to a **"matched — no action"** terminal, and
+- a **"discrepancy"** path that hands off to a **decision tree** for root-cause
+  classification. Use `references/decision-tree.md` for the classification logic
+  (MECE branches, one-line rationale, outcomes column). Keeping the rule matrix in a
+  sibling decision diagram is the correct decomposition, not a shortcut.
+
+### Outcome terminals — generic labeled badges
+- Classify by **root cause**, not symptom, into **mutually exclusive & collectively
+  exhaustive** categories. Each terminal states **category → meaning → action**
+  (e.g. "Source-of-record error → upstream value wrong → correct the record").
+- Label outcomes with the shared **Status badge** primitive
+  (`styles/google-cloud.md` → Shared Visual Primitives) plus a **text label** — never a
+  bare color. **Reserve green for "matched / no action."** Use the badge palette + a
+  written cause label for each category; do **not** hard-code a fixed
+  color→cause mapping (that is project-specific).
+- **Anti-pattern**: two same-color terminals with two different meanings in one view
+  (e.g. green for both "matched" and a "customer-behaviour" cause). Disambiguate by
+  text label and column position, or recolor one; state the choice in the legend.
+
+### Sinks & routing note
+- Add an optional **audit-log / exception-queue sink** — a data store that captures
+  every break and its classification. This is standard for reconciliation (the run is
+  auditable) and keeps discrepancies off the happy path.
+- **Process-flow vs. DMN**: draw this as a data-flow + decision-tree pair when the value
+  is the **operational handoff** (who receives which exception). When the **rule matrix
+  itself dominates** — many conditions × outcomes — express the classification as a
+  **decision table / DMN** instead of fanning out branches, and reference it from the
+  compare node.
+- Use a **Scope / posture callout** (`styles/google-cloud.md`) to bound the subject to
+  **one reconciliation unit** (one contract/account/object) — not the batch
+  orchestration, which is a separate data-flow or sequence diagram.
+
+**Density**: this subpattern is tighter than a full data flow — target **8–12 elements**
+and **8–14 arrows**. If it grows past that, the classification has outgrown a fan-out;
+move it to a dedicated decision tree or DMN table.
+
 ## DFD Levels
 
 | Level | Name | What It Shows |

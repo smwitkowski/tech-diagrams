@@ -17,8 +17,14 @@ Generate publication-quality technical diagrams via Gemini 3.1 Flash image gener
 
 ## Requirements
 
-- `GEMINI_API_KEY` environment variable set (get one at https://aistudio.google.com/apikey)
-- Model: `gemini-3.1-flash-image-preview` (fall back to `gemini-2.5-flash-image` for quick drafts)
+**Auth (pick one):**
+
+- **Vertex + ADC (recommended for GCP / Cloud Run):** `GOOGLE_GENAI_USE_VERTEXAI=1`, `GOOGLE_CLOUD_PROJECT`, optional `GOOGLE_CLOUD_LOCATION`. Uses Application Default Credentials — no API key.
+- **API key (local / AI Studio):** `GEMINI_API_KEY` (https://aistudio.google.com/apikey)
+
+- Production model: `gemini-3.1-flash-image-preview` (fall back to `gemini-2.5-flash-image` for quick drafts)
+- Fast rough-option model: `gemini-3.1-flash-lite-image` at 1K. When using it, read `references/flash-lite-rough-options.md` and follow its option-set, text-budget, manifest, and QA rules.
+- `scripts/generate.py` (or `generate.sh`, which delegates to it) for image generation
 
 ## Icon Library
 
@@ -66,6 +72,7 @@ Ask the user or infer from context:
 - **Sequence** — temporal orchestration between components (numbered interactions)
 - **Use Case Map** — feature/capability matrix showing scope coverage
 - **Comparison / Split-Screen** — before/after, current/future, or option A vs. B side-by-side
+- **Roadmap / Milestone Timeline** — phased delivery journey / rollout plan with milestones over time
 - **Layered Ecosystem Map** — product positioning within a technology stack (horizontal layers)
 - **Cyclical / Measurement Loop** — continuous process cycles (DevOps, FinOps, tokconomics)
 - **Decision Tree / Flowchart** — question-driven selection leading to recommended outcomes
@@ -73,7 +80,8 @@ Ask the user or infer from context:
 - **Concentric Rings / Containment** — layered protection, blast radius, or abstraction rings
 - **Threat Model / Attack Surface** — attack vectors, threat categories, and mitigations
 
-Read `references/diagram-types.md` for a quick summary of all types, then load the deep reference for the specific type:
+Read `references/best-practices.md` (shared cross-type rules — labeling, scope, honesty/provenance, and the reusable primitives) and `references/diagram-types.md` (summary of all types), then load the deep reference for the specific type:
+- `references/best-practices.md` — cross-type rules + pointer to the Shared Visual Primitives in `styles/google-cloud.md`
 - `references/c1-system-context.md` — comprehensive C1 rules, boundary decisions, labeling, anti-patterns
 - `references/c2-container.md` — comprehensive C2 rules, container definition, ownership boundary, protocol labels
 - `references/c3-component.md` — comprehensive C3 rules, component granularity, agent-specific patterns, layout checklist
@@ -81,9 +89,11 @@ Read `references/diagram-types.md` for a quick summary of all types, then load t
 - `references/data-flow.md` — comprehensive data flow rules, AI/ML patterns, DFD levels, transformation conventions
 - `references/network.md` — comprehensive network & security rules, swim lanes, trust boundaries, private endpoints, hub-and-spoke, cloud-specific patterns
 - `references/comparison.md` — split-screen conventions, shared structure principle, change marking
+- `references/roadmap.md` — roadmap / milestone-timeline: phase bands, milestone & current-position markers, swimlanes
 - `references/layered-ecosystem.md` — layer count guidance, ownership coloring, cross-cutting sidebars
 - `references/cyclical-loop.md` — circular layout rules, center element patterns, tokconomics specifics
 - `references/decision-tree.md` — ISO 5807 shapes, clinical algorithm conventions, convergence
+- `references/flash-lite-rough-options.md` — 1K rough-option sets with three genuinely different compositions, stable IDs, manifests, and review rules
 - `references/deployment-topology.md` — GCP resource hierarchy, C4 deployment conventions, scaling
 - `references/concentric-rings.md` — defense-in-depth, agent containment, ring vs. rectangle
 - `references/threat-model.md` — OWASP Agentic Top 10, STRIDE, MAESTRO, attack trees, bow-ties
@@ -149,6 +159,9 @@ python3 scripts/build-request.py /tmp/diagram-prompt.txt /tmp/diagram-request.js
 
 # Step 3: Generate the image
 scripts/generate.sh /tmp/diagram-request.json /path/to/output.png
+
+# Flash Lite rough option (1K; pass the model explicitly)
+scripts/generate.sh /tmp/diagram-request.json /path/to/output.png gemini-3.1-flash-lite-image
 ```
 
 The `build-request.py` script:

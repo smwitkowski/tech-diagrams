@@ -127,6 +127,44 @@ Label steps explicitly ("Step 1: ...", "Step 2: ...") so the orchestration order
 - The actual LLM endpoint (Azure OpenAI, Claude API) is an **external system** outside the boundary
 - Show: Agent → LLM Proxy → External LLM Endpoint
 
+### Agent Roster (stakeholder) variant
+
+A **stakeholder-facing "roster" mode** of the same supervisor/worker topology
+above — for sponsors and delivery leads, not just developers. It answers "who is
+on the agent team, what does each own, and what are we building?" Use it when the
+point is scope and ownership rather than internal wiring.
+
+Differences from the standard developer C3 layout:
+
+- **Symmetric fan, one system.** One supervisor top-center; specialists in an
+  evenly spaced, equal-sized fan (e.g. a **2×3 grid for 6**) — peers, never
+  staggered or unequal in size. Enclose the supervisor **and** all specialists in
+  a **single** system-boundary zone so the "one system" reading is unmissable.
+- **Uniform delegation arrows.** One arrow from the supervisor to each
+  specialist, all labeled identically ("Supervises / routes to") or annotated once
+  for the whole fan. Do **not** invent a distinct verb per arrow — uniform arrows
+  reinforce "one team" (this deliberately relaxes the verb-variety norm above).
+- **Two-field specialist card body.** Each specialist carries exactly two labeled
+  micro-rows instead of a one-line responsibility. **The two field labels are
+  supplied per prompt** to fit the domain (e.g. "Owns / Uses",
+  "Capability / Inputs", "Scope / Reconciles") — there is no fixed pair.
+- **Build-scope emphasis.** Mark net-new agents with the **Status badge**
+  primitive (lifecycle family: `NEW`/`BUILD` vs `EXISTING`; see
+  `styles/google-cloud.md` → Shared Visual Primitives) and include the matching
+  legend row. The legend is what kills the "are these external integrations?"
+  ambiguity — do not redefine the colors here.
+- **Data sources recede.** Show the systems specialists read as **muted
+  supporting/external cards outside the boundary** (grey, `EXTERNAL`/`EXISTING`),
+  using the standard product-card grammar — **not** a new "chip" style (per
+  best-practices §7 single-card-grammar rule). Keeping them subordinate keeps the
+  agents-we-build in the foreground.
+
+**Density**: 1 supervisor + 4–6 (≤8) specialists; beyond 8, split into sub-teams.
+
+**Routing**: use this roster mode for **static agent ownership/scope**; use a
+**Sequence** diagram for interaction order, **Data Flow** for data paths, and the
+**Use Case Map** for capability/status coverage.
+
 ## Common Anti-Patterns
 
 1. **Mixing abstraction levels** — showing both agents (components) and individual tool functions (code) on the same diagram

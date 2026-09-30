@@ -192,3 +192,62 @@ AI/ML, Business Intelligence, Compute, Containers, Data Analytics, Databases, De
 | Google Yellow | #FBBC04 | In product icons only |
 | Google Green | #34A853 | In product icons only |
 | Yellow | #FFF9C4 | Annotation/caveat boxes |
+
+## Shared Visual Primitives
+
+Reusable building blocks used across multiple diagram types. Define once here;
+reference by name from the per-type references rather than re-specifying. (See
+`references/best-practices.md` §7.)
+
+### Status badge + standardized status colors
+
+A small pill/badge attached to a card to convey its status. **One color set for
+the whole skill** — never invent a per-diagram green/amber/red meaning; if a type
+needs a domain mapping, state it in that diagram's legend and keep the palette.
+
+- Green `#34A853` — on-track / complete / net-new (BUILD) / matched
+- Amber `#F29900` — at-risk / in-progress / needs-attention
+- Red `#EA4335` — blocked / error / non-compliant
+- Grey `#9AA0A6` — external / existing / not-in-scope / n-a
+- Blue `#4285F4` — informational / current
+
+Two common label families ride on this palette: **lifecycle** (`NEW` / `BUILD` /
+`EXISTING` / `EXTERNAL`) and **RAG** (`On track` / `At risk` / `Blocked`). Badge:
+small rounded pill, colored border + light fill of the same hue, 8–9pt label.
+Always pair with a legend row — color alone is never the sole signal.
+
+### Stat / KPI callout card
+
+A tile that states one number prominently. Used in exec/overview contexts and any
+diagram summarizing outcomes.
+
+- One **big number** (24–44pt, Google Blue or status color) + a short label
+  (≤4 words) + optional delta arrow (▲▼) and/or a benefit icon.
+- Prefer **contrast pairs** ("40 hrs → 4 hrs") or **deltas** ("−90%") over bare
+  figures — a number needs a baseline.
+- **Provenance is mandatory** (best-practices §4): every stat is sourced or
+  visibly labeled `illustrative` / `target` / `projected`.
+- Keep to **3–4 per view**; a wall of numbers reads as noise.
+
+### Milestone & current-position markers
+
+- **Milestone marker** — a small diamond or `Material: Flag` on a
+  boundary/timeline point; green if achieved, blue if upcoming. Always named and
+  (where relevant) dated.
+- **Current-position ("you are here") marker** — a vertical `#4285F4` accent line
+  + pin label indicating the present point on a timeline/progression.
+
+### Collapsed-subsystem card
+
+A single card standing in for N hidden internal elements, used to respect density
+limits (best-practices §2). Label it with the subsystem name + a cardinality hint
+(e.g., "Agent Layer [6 specialist agents]"). A sibling diagram may explode it.
+Uses the standard product-card grammar — not a new card style.
+
+### Scope / posture callout
+
+A labeled use of the existing **annotation callout** (yellow `#FFF9C4` rounded
+box, dark text) that states a diagram's scope, posture, or caveat in one
+declarative line (e.g., "Recommendations-only today; extensible to action";
+"Pilot scope — Great Lakes East"). Place bottom-center or a corner. One per view,
+two max.

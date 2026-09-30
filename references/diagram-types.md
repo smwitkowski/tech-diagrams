@@ -1,6 +1,6 @@
 # Diagram Type Guidelines
 
-> **Prerequisite**: Read `references/best-practices.md` before composing any diagram. It covers labeling rules, boundary decisions, scope discipline, and anti-patterns that apply across all types.
+> **Prerequisite**: Read `references/best-practices.md` before composing any diagram. It covers labeling rules, boundary decisions, scope discipline, honesty/provenance, and anti-patterns that apply across all types. Also see `styles/google-cloud.md` → **Shared Visual Primitives** for reusable building blocks (stat card, status badge + colors, milestone / "you are here" markers, collapsed-subsystem card, scope/posture callout) — reuse these across types rather than reinventing them.
 
 ## C1 — System Context
 
@@ -49,6 +49,7 @@
 
 **Audience**: Infrastructure team, DevOps, architects.
 **Purpose**: Zoom into the system box from C1. Show the major deployable units (containers, services, databases) and how they communicate. Answer: "What are the big building blocks?"
+**Deep reference**: `references/c2-container.md` — ownership boundary, protocol labels, and the **Executive / Input-Process-Output (IPO) layout variant** for a single-page stakeholder solution-overview.
 
 ### Composition Rules
 - Outer boundary box (dashed) representing the system from C1
@@ -92,7 +93,7 @@
 
 **Audience**: Dev team, technical leads, software architects.
 **Purpose**: Zoom into one container from C2. Show internal logical components — architecturally significant groupings of related functionality. Answer: "What's inside this service?"
-**Deep reference**: `references/c3-component.md` — comprehensive rules, agent-specific patterns, layout checklist.
+**Deep reference**: `references/c3-component.md` — comprehensive rules, agent-specific patterns, layout checklist; includes the **Agent Roster (stakeholder) variant** for a build-scope agent-team map.
 
 ### Composition Rules
 - Outer boundary is the container from C2, labeled with container name + technology
@@ -178,7 +179,7 @@ When the container hosts a multi-agent system:
 
 **Audience**: Everyone — the most accessible diagram type.
 **Purpose**: Show end-to-end request lifecycle with a concrete example. Answer: "What happens when a user asks a question?"
-**Deep reference**: `references/data-flow.md` — comprehensive rules, AI/ML patterns, DFD levels, transformation conventions.
+**Deep reference**: `references/data-flow.md` — comprehensive rules, AI/ML patterns, DFD levels, transformation conventions; includes the **Reconciliation / Exception Routing subpattern** (three-way match → classify → route).
 
 ### Composition Rules
 - Left-to-right flow with numbered steps (blue filled circles, white numbers)
@@ -318,6 +319,28 @@ When diagramming multi-agent orchestration:
 
 ### Title Format
 `PROJECT — Comparison: [Current/Future | Option A/Option B]`
+
+---
+
+## Roadmap / Milestone Timeline
+
+**Audience**: Executives, steering committees, delivery leads, sponsors funding the work.
+**Purpose**: Show a linear progression of phases toward an end state over time, with milestones/gates. Answer: "What's the journey from here to the target, and in what order?"
+**Deep reference**: `references/roadmap.md` — phase bands, milestone / current-position markers, swimlanes, prior-art conventions (SAFe / product roadmaps / Mermaid timeline).
+
+### Composition Rules
+- **3–5 phases** (hard ceiling: 6) as left-to-right bands; each phase **named** (not "Phase 1/2/3" alone) with one concrete progress signal
+- **2–4 key activities** per phase; **1 gating milestone per phase boundary** (usually 2–6 total, with exit criteria)
+- Phases **advance toward the target state** (cumulative growth only for rollout/maturity journeys)
+- Reuse shared primitives: **milestone markers**, **"you are here" marker**, **status badge + colors** (see `styles/google-cloud.md`)
+- Strictly left-to-right toward one destination — never a loop; mark uncommitted dates "illustrative — TBD"
+
+### Exclude
+- Detailed task schedules / dependency-heavy Gantt charts
+- Repeating processes (use Cyclical / Measurement Loop); two-state before/after (use Comparison)
+
+### Title Format
+`PROJECT — Roadmap: [Journey Name]`
 
 ---
 

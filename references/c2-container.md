@@ -193,6 +193,92 @@ When a proxy or gateway container sits between your application and an external 
 3. Show the outbound arrow: `Proxy → External: "Forwards to endpoint [HTTPS, API Key]"`
 4. Do NOT collapse the proxy into the application just because it "only routes" — if it's separately deployed, it's architecturally significant
 
+## Executive / Input-Process-Output (IPO) Layout Variant
+
+A **layout variant of C2** for an executive audience — not a new diagram type. It
+reads the same container diagram as a single-page **Inputs → Core → Outputs**
+(IPO / functional-block) story: what feeds the system, what it does, and what it
+produces, left to right. Prior art: the classic **Input-Process-Output** model,
+**functional block diagrams**, and **IDEF0** (inputs enter from the left, outputs
+leave to the right). It trades some C4 completeness for a clean one-slide read for
+sponsors and delivery leadership, while still obeying C2's ownership boundary,
+card grammar, and arrow rules.
+
+### What changes vs. a standard C2 (and what does not)
+
+- **Fixed three-zone layout**: `Inputs / Sources` (left) → `Core` (center, your
+  system boundary) → `Outputs / Consumers` (right). The Core zone is widest and
+  is the protagonist; the outer zones are visually subordinate.
+- **Ownership is conveyed by ZONE, not by card style.** Keep the **same white
+  product cards** everywhere (name + `[Technology]` + one-line description).
+  Do **not** introduce muted/grey/pink card fills or cylinder-only data-store
+  shapes to signal "external" or "store" — that fights the house style. The
+  Core-zone background (light blue) and boundary already communicate what you own;
+  a card's zone tells the reader whose it is. (Data stores may still carry a
+  `[Data Store]` label per C2's differentiation rule, but as the same card, not a
+  different shape.)
+- **Everything else is standard C2**: the ownership boundary decision, three-line
+  cards, verb-led unidirectional arrows with `[protocol, auth]`, deployment-
+  agnostic content, zero edge crossings, legend, and title all still apply.
+
+### Collapse internal rosters (the density move)
+
+An exec overview cannot show a full internal roster and stay readable. Use the
+shared **Collapsed-subsystem card** primitive: represent an internal layer (e.g.
+an agent tier, a worker pool, a set of microservices) as **one card with a
+cardinality hint** — `Agent Layer [N specialist agents]` — sitting in the Core
+zone. A sibling **C3 roster/component diagram** explodes it. This is the primary
+technique that keeps the overview under its density ceiling. Never draw the full
+roster here.
+
+### Scope / posture note
+
+State the overview's thesis with the shared **Scope / posture callout** primitive
+(yellow `#FFF9C4` annotation box, one declarative line, bottom-center or a
+corner). It captures the one caveat an executive most needs — the current posture
+or scope boundary — in a single sentence. One per view, two max.
+
+### When to use this variant vs. C1 vs. Data Flow
+
+| Reader's question | Use |
+|---|---|
+| "What is this system, who uses it, what does it depend on?" — the core can stay a **black box** | **C1** |
+| "What are the deployable units and technologies, arranged as a one-slide inputs→core→outputs story for stakeholders?" — **technology / deployable units matter** | **C2 — this IPO variant** |
+| "What are the deployable units and how do they talk?" — pure architect/dev audience | **Standard C2** |
+| "How does data move through its lifecycle?" — the main question is **data movement/lifecycle**, not structure | **Data Flow** |
+
+### Density (exec overview)
+
+- **Recommended ~8–12 elements**; **hard ceiling 16** (tighter than standard C2's
+  container-only cap, because zones, sources, and consumers all count here).
+- Rough zone budget: 3–5 source cards · 3–5 Core containers + data stores · 2–4
+  consumer cards · exactly 3 zones · 1 posture callout.
+- If you're over, **collapse** (roster → one card) before you **split**. If you
+  must split, keep zones intact and divide the Core by concern.
+
+### ASCII skeleton (IPO layout)
+
+```
++--------------+   +---------------------------+   +--------------+
+|  INPUTS /    |   |          CORE             |   |  OUTPUTS /   |
+|  SOURCES     |   |   (system boundary)       |   |  CONSUMERS   |
+| +----------+ |-->|  +----------------------+ |-->| +----------+ |
+| | Source A | |   |  | Agent Layer          | |   | | Consumer | |
+| +----------+ |   |  | [N specialist agents]| |   | |   X      | |
+| +----------+ |   |  +----------+-----------+ |   | +----------+ |
+| | Source B | |   |  +----------v-----------+ |   | +----------+ |
+| +----------+ |   |  | Core Engine          | |   | | Consumer | |
+| +----------+ |   |  | [Technology]         | |   | |   Y      | |
+| | Source C | |   |  +----------+-----------+ |   | +----------+ |
+| +----------+ |   |  [ Store 1 ]  [ Store 2 ] |   |              |
++--------------+   +---------------------------+   +--------------+
+     [ Scope/posture: one declarative line about current posture ]
+```
+
+Sources feed **only** the Core; the Core feeds **only** Consumers — zero
+crossings. Every card keeps name + `[Technology]`; every arrow keeps verb +
+`[protocol, auth]`, exactly as standard C2.
+
 ## What Separates Mediocre from Excellent
 
 ### Mediocre C2
